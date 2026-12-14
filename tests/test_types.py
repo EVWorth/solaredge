@@ -147,4 +147,4 @@ class TestStaticTypes:
         """A misspelt field is a static error; ``ty`` warns if it stops being one."""
         details = _client().get_site_details(1)
         with pytest.raises(KeyError):
-            details["nmae"]  # ty: ignore[invalid-key]
+            details["nmae"]  # ty: ignore[invalid-typed-dict-key]
