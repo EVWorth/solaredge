@@ -2,24 +2,28 @@
 # pre-commit replacement. This file keeps the .pre-commit-config.yaml
 # name and format, so Dependabot's pre-commit ecosystem still updates it.
 #
+# Keep `repo:` as the first key of each entry (`- repo: ...`). Dependabot
+# finds the rev to bump by looking for a `- repo:` line, so an entry that
+# starts with `- hooks:` is never updated and the weekly job fails.
+#
 # To update hook revisions run:
 # uv run prek update --freeze
 
 repos:
--   hooks:
+-   repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # frozen: v6.0.0
+    hooks:
     -   id: check-yaml
     -   id: check-toml
     -   id: no-commit-to-branch
-    repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # frozen: v6.0.0
--   hooks:
+-   repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: 1f1e8bf348ff38fc88619a38d3ca4d9c56abea49 # frozen: v0.16.5
+    hooks:
     -   id: ruff-check
     -   id: ruff-format
-    repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: 1f1e8bf348ff38fc88619a38d3ca4d9c56abea49 # frozen: v0.16.5
--   hooks:
+-   repo: https://github.com/commitizen-tools/commitizen
+    rev: d910b66e2686a3ef6c3f438dec0f63ba3cf8d7ee # frozen: v4.18.0
+    hooks:
     -   id: commitizen
         stages:
         - commit-msg
-    repo: https://github.com/commitizen-tools/commitizen
-    rev: d910b66e2686a3ef6c3f438dec0f63ba3cf8d7ee # frozen: v4.18.0
